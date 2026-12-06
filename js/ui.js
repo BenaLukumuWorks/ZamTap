@@ -147,6 +147,52 @@ export function buzz() {
   }
 }
 
+// Reader sounds, made in the browser (no audio files needed).
+// in: a pop and a bright rising beep. out: a pop and two falling notes. error: a low buzz.
+let audio;
+function ctx() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  audio = audio || new AC();
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+}
+function tone(ac, { f0, f1 = f0, start = 0, dur = 0.12, type = 'sine', vol = 0.28 }) {
+  const t = ac.currentTime + start;
+  const o = ac.createOscillator();
+  const g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + dur + 0.02);
+}
+export function sound(kind) {
+  try {
+    const ac = ctx();
+    if (!ac) return;
+    if (kind === 'error') {
+      tone(ac, { f0: 190, dur: 0.16, type: 'square', vol: 0.12 });
+      tone(ac, { f0: 170, start: 0.2, dur: 0.22, type: 'square', vol: 0.12 });
+      return;
+    }
+    tone(ac, { f0: 620, f1: 180, dur: 0.07, vol: 0.4 }); // the pop
+    if (kind === 'in') {
+      tone(ac, { f0: 1320, start: 0.07, dur: 0.09, type: 'triangle', vol: 0.22 });
+      tone(ac, { f0: 1760, start: 0.15, dur: 0.16, type: 'triangle', vol: 0.22 });
+    } else {
+      tone(ac, { f0: 1320, start: 0.07, dur: 0.1, type: 'triangle', vol: 0.22 });
+      tone(ac, { f0: 990, start: 0.17, dur: 0.18, type: 'triangle', vol: 0.22 });
+    }
+  } catch {
+    /* sound is optional */
+  }
+}
+
 // A bottom sheet with a form. onSubmit returns false to keep it open.
 export function sheet(html, onSubmit) {
   const dlg = $('#sheet');

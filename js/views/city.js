@@ -1,6 +1,6 @@
 import * as store from '../store.js';
 import { BUSES } from '../store.js';
-import { $, esc, money, km, ts, ICONS, toast, buzz } from '../ui.js';
+import { $, esc, money, km, ts, ICONS, toast, buzz, sound } from '../ui.js';
 import { tapIn, tapOut, closeUnfinished, reconcile, bandLabel } from '../fare.js';
 import { routeById, simulateRide } from '../sim.js';
 
@@ -64,7 +64,7 @@ export function cityView(s) {
         <label class="field"><span>Bus</span>
           <select id="bus">${BUSES.map((b) => `<option value="${b.plate}">${esc(b.plate)}, ${esc(routeById(b.routeId).name)}</option>`).join('')}</select></label>
         <label class="field"><span>Boarding at</span><select id="from"></select></label>
-        <button class="tapbtn" id="tapin"><span class="tap-rings" aria-hidden="true"></span>${ICONS.tap}<span>Tap in</span></button>
+        <button class="tapbtn" id="tapin"><span class="ripples" aria-hidden="true"><i></i><i></i><i></i></span>${ICONS.tap}<span>Tap in</span></button>
         <p class="muted small center" id="holdinfo"></p>
       </div>
       ${fareTable(s)}
@@ -83,7 +83,7 @@ export function cityView(s) {
         <label class="switch"><input type="checkbox" id="o-gap" ${opts.gap ? 'checked' : ''}><span>GPS drops out for part of the trip</span></label>
         <label class="switch"><input type="checkbox" id="o-exit" ${opts.noExitFix ? 'checked' : ''}><span>No GPS at my stop</span></label>
       </fieldset>
-      <button class="tapbtn out" id="tapout"><span class="tap-rings" aria-hidden="true"></span>${ICONS.tap}<span>Tap out</span></button>
+      <button class="tapbtn out" id="tapout"><span class="ripples" aria-hidden="true"><i></i><i></i><i></i></span>${ICONS.tap}<span>Tap out</span></button>
       <button class="linkbtn" id="walkoff">Get off without tapping out</button>
     </div>
   </section>`;
@@ -109,10 +109,12 @@ export function bindCity(root, s) {
     $('#tapin', root).addEventListener('click', () => {
       const { r, h } = quote();
       if (!h.ok) {
+        sound('error');
         toast(`You need ${money(h.hold)} to board. Top up your wallet first.`);
         return;
       }
       buzz();
+      sound('in');
       store.update((x) => {
         x.card.balance -= h.hold;
         x.openTrip = { routeId: r.id, bus: busSel.value, from: Number(fromSel.value), held: h.hold, fullFare: h.fullFare, t: Date.now() };
@@ -156,6 +158,7 @@ function finish(to, walkedOff = false) {
     sim: { fullDrivenKm: full.drivenKm, straightKm: full.straightKm },
   };
   buzz();
+  sound('out');
   store.update((x) => {
     x.card.balance += trip.refund;
     x.openTrip = null;

@@ -287,8 +287,16 @@ legend { font-size: 14px; font-weight: 650; margin-bottom: 8px; color: var(--ink
 }
 .tapbtn.out { background: var(--ink); }
 .tapbtn svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.tap-rings { position: absolute; inset: -12px; border-radius: 50%; border: 2px solid var(--accent-soft); }
-.tap-rings::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+/* live ripples: rings keep spreading out from the tap button */
+.ripples { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.ripples i { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--accent); opacity: 0; animation: ripple 2.7s cubic-bezier(.2, .6, .35, 1) infinite; }
+.ripples i:nth-child(2) { animation-delay: .9s; }
+.ripples i:nth-child(3) { animation-delay: 1.8s; }
+.tapbtn.out .ripples i { border-color: var(--ink); }
+@keyframes ripple { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(1.85); opacity: 0; } }
+.tapper, .city .panel { overflow: hidden; }
+.tapper .field, .city .panel .field, .city .panel .toggles { position: relative; z-index: 1; }
+.tapbtn > svg, .tapbtn > span:not(.ripples) { position: relative; }
 .stops { list-style: none; margin: 4px 0; padding: 0 0 0 4px; }
 .stops li { position: relative; display: flex; gap: 12px; align-items: baseline; padding: 0 0 14px 24px; }
 .stops li::before { content: ''; position: absolute; left: 6px; top: 12px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--accent-soft); }
@@ -473,4 +481,4 @@ main:has(.owner) { max-width: 760px; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .noscript { padding: 24px; }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .ripples i:first-child { opacity: .3; transform: scale(1.12); } }

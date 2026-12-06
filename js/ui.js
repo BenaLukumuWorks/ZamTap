@@ -49,6 +49,7 @@ export const ICONS = {
   seat: '<svg viewBox="0 0 24 24"><path d="M7 13V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7M5 13h14v4H5zM7 17v3M17 17v3"/></svg>',
   owner: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   pass: '<svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5Z"/></svg>',
+  close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   minus: '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
@@ -196,9 +197,20 @@ export function sound(kind) {
 // A bottom sheet with a form. onSubmit returns false to keep it open.
 export function sheet(html, onSubmit) {
   const dlg = $('#sheet');
-  dlg.innerHTML = `<form method="dialog" class="sheet-body">${html}</form>`;
+  dlg.innerHTML = `<form method="dialog" class="sheet-body"><button type="button" class="sheet-x" aria-label="Close">${ICONS.close}</button>${html}</form>`;
   dlg.showModal();
   const form = $('form', dlg);
+  const close = () => dlg.close();
+  // Leaving never needs the form to be filled in.
+  $$('button[value="cancel"]', form).forEach((b) => {
+    b.type = 'button';
+    b.addEventListener('click', close);
+  });
+  $('.sheet-x', form).addEventListener('click', close);
+  // A tap outside the sheet closes it too.
+  dlg.onclick = (e) => {
+    if (e.target === dlg) close();
+  };
   form.addEventListener('submit', (e) => {
     if (e.submitter?.value === 'cancel') return;
     e.preventDefault();

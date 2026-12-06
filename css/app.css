@@ -473,7 +473,11 @@ main:has(.owner) { max-width: 760px; }
 .sheet { border: 0; padding: 0; width: 100%; max-width: 560px; max-height: 92dvh; margin: auto auto 0; border-radius: 26px 26px 0 0; background: var(--surface); color: var(--ink); }
 .sheet::backdrop { background: rgba(23, 32, 51, .45); }
 .sheet-body { padding: 24px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
-.sheet h2 { font-size: 22px; font-stretch: var(--wide); }
+.sheet h2 { font-size: 22px; font-stretch: var(--wide); padding-right: 48px; }
+.sheet-body { position: relative; }
+.sheet-x { position: absolute; top: 16px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--sunk); cursor: pointer; display: grid; place-items: center; transition: transform .2s var(--ease), background-color .15s; }
+.sheet-x svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+@media (hover: hover) and (pointer: fine) { .sheet-x:hover { transform: translateY(-2px) rotate(90deg); background: var(--line); } }
 @media (min-width: 640px) { .sheet { margin: auto; border-radius: 26px; } }
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 26px); z-index: 10;

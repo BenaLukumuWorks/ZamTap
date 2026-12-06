@@ -24,14 +24,12 @@ export function homeView(s) {
         <span class="mode-art">${ART.minibus}</span>
         <span class="mode-text">
           <strong>City rides</strong>
-          <span>Tap your card on Lusaka minibuses. Pay for the distance you ride.</span>
         </span>
       </a>
       <a class="mode mode-ic" href="#/intercity">
         <span class="mode-art">${ART.coach}</span>
         <span class="mode-text">
           <strong>Intercity</strong>
-          <span>Book a coach seat to the Copperbelt, Livingstone, Johannesburg and more.</span>
         </span>
       </a>
     </div>

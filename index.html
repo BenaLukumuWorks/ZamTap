@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ZamTap</title>
-  <meta name="description" content="ZamTap: cashless minibus fares for Zambia. Tap in, tap out, pay for the distance you ride.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ZamTap: tap-and-go minibus fares in Lusaka and intercity coach booking across Zambia and the region.">
+  <meta name="theme-color" content="#1D46D1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,14 +13,15 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="#/card" aria-label="ZamTap home"><img class="mark" src="icons/favicon.svg" alt="" width="26" height="26">ZamTap</a>
+    <a class="logo" href="#/" aria-label="ZamTap home"><img class="mark" src="icons/favicon.svg" alt="" width="30" height="30"><span>ZamTap</span></a>
     <div class="top-right">
-      <button class="btn small" id="install" hidden>Install</button>
-      <span class="demo-chip" title="Demo data stored on this phone">Demo</span>
+      <button class="btn small ghost" id="install" hidden>Install</button>
+      <a class="balance-pill" href="#/wallet" aria-label="Wallet balance"><span id="top-balance">K0</span></a>
     </div>
   </header>
   <main id="view" tabindex="-1"></main>

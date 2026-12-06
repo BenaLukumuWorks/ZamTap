@@ -58,7 +58,9 @@ function seed(now) {
   trips.push(mkTrip('chilenje', 0, 1, day + 6.9 * HOUR, 2.0, 1.9, 5, 5, 'BAH 2231'));
 
   return {
-    v: 1,
+    v: 2,
+    tickets: [],
+    ic: { to: 'kitwe', day: 0, pax: 1 },
     tariff: structuredClone(DEFAULT_TARIFF),
     card: { no: 'ZT 4821 0093', name: 'Demo passenger', balance: 120, status: 'active' },
     pass: null,
@@ -109,7 +111,12 @@ export function load(now = Date.now()) {
   } catch {
     state = null;
   }
-  if (!state || state.v !== 1) state = seed(now);
+  if (state && state.v === 1) {
+    state.v = 2;
+    state.tickets = [];
+    state.ic = { to: 'kitwe', day: 0, pax: 1 };
+  }
+  if (!state || state.v !== 2) state = seed(now);
   return state;
 }
 
@@ -117,12 +124,17 @@ export function get() {
   return state || load();
 }
 
-export function save() {
+// Write to the phone without redrawing the screen.
+export function persist() {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
     /* storage full or blocked: keep working in memory */
   }
+}
+
+export function save() {
+  persist();
   listeners.forEach((fn) => fn(state));
 }
 
@@ -143,6 +155,10 @@ export function onChange(fn) {
 export function spentToday(s, now = Date.now()) {
   const d = startOfDay(now);
   return s.trips.filter((t) => t.tOut >= d).reduce((sum, t) => sum + (t.fare || 0), 0);
+}
+
+export function bookedSeats(s, depId) {
+  return s.tickets.filter((t) => t.depId === depId && t.status === 'active').flatMap((t) => t.seats);
 }
 
 export function todaysLedger(s, now = Date.now()) {

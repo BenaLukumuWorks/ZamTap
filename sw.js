@@ -1,8 +1,10 @@
 // ZamTap service worker: the app works offline once opened.
-const VERSION = 'zamtap-v1';
+const VERSION = 'zamtap-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/app.js', 'js/store.js', 'js/fare.js', 'js/gps.js', 'js/sim.js',
+  'fonts/archivo-latin-wdth-normal.woff2',
+  'js/app.js', 'js/ui.js', 'js/store.js', 'js/fare.js', 'js/gps.js', 'js/sim.js', 'js/intercity.js', 'js/vendor/qrcode.mjs',
+  'js/views/home.js', 'js/views/city.js', 'js/views/intercity.js', 'js/views/wallet.js', 'js/views/owner.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg', 'icons/apple-touch-icon.png',
 ];
 

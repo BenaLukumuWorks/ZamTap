@@ -1,6 +1,9 @@
 # ZamTap
 
-Cashless minibus fares for Zambia. Tap in, tap out, and pay for the distance you ride.
+One app for getting around Zambia:
+
+- **City rides:** tap your card on Lusaka minibuses, tap out when you get off, and pay for the distance you rode.
+- **Intercity:** book a coach seat from Lusaka to the Copperbelt, Solwezi, Livingstone, Johannesburg and more, then board with the QR ticket on your phone.
 
 This repository is the ZamTap web app. It's a Progressive Web App (PWA), so you can install it on a phone from the browser, with no app store needed.
 
@@ -10,9 +13,10 @@ This repository is the ZamTap web app. It's a Progressive Web App (PWA), so you 
 
 | Screen | For | What it does |
 | --- | --- | --- |
-| Card | Passengers | Balance, recent trips (with bold timestamps), top-up, lost card, spending against the daily cap |
-| Ride | Passengers and demos | Tap in, pick a stop, tap out, see the full fare working. Switches let you test a detour, lost GPS and no GPS at the stop |
-| Passes | Passengers | Pay as you go with a daily cap, day pass and week pass |
+| Home | Everyone | Choose city rides or intercity, see the next coaches leaving Lusaka, open your next ticket |
+| City | Passengers and demos | Tap in, pick a stop, tap out, see the full fare working. Switches let you test a detour, lost GPS and no GPS at the stop |
+| Intercity | Travellers | Pick a destination, date and number of passengers, compare coaches and free seats, choose seats on a seat map, pay, get a QR ticket, cancel if plans change |
+| Wallet | Passengers | Balance, top-up, lost card, passes (day and week), daily cap, all trips and tickets |
 | Owner | Bus owners | Takings per bus, pass-pool value, conductor commission, alerts (missing fares, copied cards, estimated fares) and fare settings |
 
 The fare rules, including how ZamTap avoids the "GPS disconnects on a detour" problem seen in Kigali, are explained in [docs/FARES.md](docs/FARES.md).
@@ -33,8 +37,13 @@ In the repository, go to **Settings → Pages**. Under **Build and deployment**,
 
 ```
 index.html            app shell
-css/app.css           styles (plain white and black)
-js/app.js             screens and interaction
+css/app.css           styles (cobalt, night and amber; Archivo font)
+fonts/                Archivo variable font (SIL Open Font License)
+js/app.js             page routing
+js/ui.js              shared helpers, icons and illustrations
+js/views/             screens: home, city, intercity, wallet, owner
+js/intercity.js       intercity timetable, seat maps, tickets, cancellation rules
+js/vendor/qrcode.mjs  QR code generator (MIT, Kazuhiko Arase)
 js/fare.js            fare engine: bands, hold and refund, detour limit, caps, passes
 js/gps.js             GPS odometer with fix filtering (reference for the reader firmware)
 js/sim.js             demo routes and a GPS track simulator for the Ride screen

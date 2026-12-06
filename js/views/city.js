@@ -64,7 +64,7 @@ export function cityView(s) {
         <label class="field"><span>Bus</span>
           <select id="bus">${BUSES.map((b) => `<option value="${b.plate}">${esc(b.plate)}, ${esc(routeById(b.routeId).name)}</option>`).join('')}</select></label>
         <label class="field"><span>Boarding at</span><select id="from"></select></label>
-        <button class="tapbtn" id="tapin"><span class="ripples" aria-hidden="true"><i></i><i></i><i></i></span>${ICONS.tap}<span>Tap in</span></button>
+        <button class="tapbtn" id="tapin"><span class="ripples" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>${ICONS.tap}<span>Tap in</span></button>
         <p class="muted small center" id="holdinfo"></p>
       </div>
       ${fareTable(s)}
@@ -83,7 +83,7 @@ export function cityView(s) {
         <label class="switch"><input type="checkbox" id="o-gap" ${opts.gap ? 'checked' : ''}><span>GPS drops out for part of the trip</span></label>
         <label class="switch"><input type="checkbox" id="o-exit" ${opts.noExitFix ? 'checked' : ''}><span>No GPS at my stop</span></label>
       </fieldset>
-      <button class="tapbtn out" id="tapout"><span class="ripples" aria-hidden="true"><i></i><i></i><i></i></span>${ICONS.tap}<span>Tap out</span></button>
+      <button class="tapbtn out" id="tapout"><span class="ripples" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>${ICONS.tap}<span>Tap out</span></button>
       <button class="linkbtn" id="walkoff">Get off without tapping out</button>
     </div>
   </section>`;

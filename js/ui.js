@@ -54,30 +54,79 @@ export const ICONS = {
   pin: '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
 };
 
-// Original flat illustrations for the home tiles.
+// Original illustrations for the home tiles (side views, no real branding).
 export const ART = {
-  minibus: `<svg viewBox="0 0 220 120" aria-hidden="true">
-    <rect x="18" y="26" width="178" height="66" rx="18" fill="#fff"/>
-    <rect x="18" y="62" width="178" height="12" fill="#FFB72B"/>
-    <path d="M168 26h10a18 18 0 0 1 18 18v18h-28Z" fill="#DCE6FF"/>
-    <rect x="34" y="36" width="28" height="20" rx="5" fill="#DCE6FF"/>
-    <rect x="70" y="36" width="28" height="20" rx="5" fill="#DCE6FF"/>
-    <rect x="106" y="36" width="28" height="20" rx="5" fill="#DCE6FF"/>
-    <rect x="142" y="36" width="20" height="44" rx="4" fill="#C7D5FF"/>
-    <circle cx="58" cy="94" r="15" fill="#0C1638"/><circle cx="58" cy="94" r="6" fill="#C7D5FF"/>
-    <circle cx="160" cy="94" r="15" fill="#0C1638"/><circle cx="160" cy="94" r="6" fill="#C7D5FF"/>
-    <rect x="190" y="70" width="8" height="8" rx="2" fill="#FFB72B"/>
+  minibus: `<svg viewBox="0 0 320 150" aria-hidden="true">
+    <defs>
+      <linearGradient id="mb-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e9f1"/></linearGradient>
+      <linearGradient id="mb-low" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a68d6"/><stop offset="1" stop-color="#1f45a8"/></linearGradient>
+      <linearGradient id="mb-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5470"/><stop offset=".6" stop-color="#1b2738"/><stop offset="1" stop-color="#2c3f57"/></linearGradient>
+      <radialGradient id="mb-rim" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".55" stop-color="#aab3c2"/><stop offset="1" stop-color="#6b7486"/></radialGradient>
+      <radialGradient id="mb-tyre" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#2a303b"/><stop offset="1" stop-color="#11151c"/></radialGradient>
+      <filter id="mb-blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+      <clipPath id="mb-body"><path d="M30 112 Q18 112 18 100 L18 40 Q18 24 34 22 L232 20 Q248 20 256 31 L290 70 Q302 76 302 90 L302 104 Q302 112 294 112 Z"/></clipPath>
+    </defs>
+    <ellipse cx="162" cy="134" rx="146" ry="6" fill="#0c1424" opacity=".28" filter="url(#mb-blur)"/>
+    <g clip-path="url(#mb-body)">
+      <rect x="0" y="0" width="320" height="150" fill="url(#mb-top)"/>
+      <rect x="0" y="76" width="320" height="40" fill="url(#mb-low)"/>
+      <rect x="0" y="72" width="320" height="4" fill="#ffffff"/>
+      <rect x="0" y="22" width="320" height="3" fill="#ffffff" opacity=".9"/>
+      <rect x="0" y="104" width="320" height="10" fill="#17336f" opacity=".55"/>
+    </g>
+    <path d="M30 112 Q18 112 18 100 L18 40 Q18 24 34 22 L232 20 Q248 20 256 31 L290 70 Q302 76 302 90 L302 104 Q302 112 294 112 Z" fill="none" stroke="#0f1a30" stroke-opacity=".18"/>
+    <rect x="28" y="33" width="56" height="31" rx="5" fill="url(#mb-glass)"/>
+    <rect x="92" y="33" width="66" height="31" rx="5" fill="url(#mb-glass)"/>
+    <rect x="168" y="33" width="46" height="31" rx="5" fill="url(#mb-glass)"/>
+    <path d="M222 33 L250 33 Q254 33 257 37 L277 62 Q278 64 275 64 L222 64 Z" fill="url(#mb-glass)"/>
+    <path d="M36 33 L52 33 L40 64 L28 64 L28 44 Z M104 33 L124 33 L108 64 L94 64 Z M176 33 L190 33 L178 64 L168 64 L168 46 Z M232 33 L246 33 L234 64 L224 64 Z" fill="#ffffff" opacity=".16"/>
+    <path d="M164 26 L164 110 M218 26 L218 110" stroke="#0f1a30" stroke-opacity=".22" stroke-width="1.4"/>
+    <rect x="172" y="80" width="12" height="3" rx="1.5" fill="#0f1a30" opacity=".5"/>
+    <path d="M272 50 l9 -3 l2 9 l-8 2 z" fill="#1b2738"/>
+    <path d="M288 80 Q300 80 301 90 L292 90 Q287 86 288 80 Z" fill="#fff8d6" stroke="#c9b25a" stroke-width=".8"/>
+    <rect x="293" y="92" width="7" height="3" rx="1.5" fill="#ffb12b"/>
+    <rect x="18" y="80" width="5" height="16" rx="2" fill="#e0453c"/>
+    <rect x="276" y="104" width="27" height="9" rx="3" fill="#2a303b"/>
+    <rect x="15" y="104" width="22" height="9" rx="3" fill="#2a303b"/>
+    <path d="M52 112 A28 28 0 0 1 108 112 Z M216 112 A28 28 0 0 1 272 112 Z" fill="#141a26"/>
+    <g transform="translate(80 114)"><circle r="21" fill="url(#mb-tyre)"/><circle r="12.5" fill="url(#mb-rim)"/><circle r="4" fill="#3d4555"/><g fill="#5b6475"><circle cx="0" cy="-8" r="1.6"/><circle cx="7.6" cy="-2.5" r="1.6"/><circle cx="4.7" cy="6.5" r="1.6"/><circle cx="-4.7" cy="6.5" r="1.6"/><circle cx="-7.6" cy="-2.5" r="1.6"/></g></g>
+    <g transform="translate(244 114)"><circle r="21" fill="url(#mb-tyre)"/><circle r="12.5" fill="url(#mb-rim)"/><circle r="4" fill="#3d4555"/><g fill="#5b6475"><circle cx="0" cy="-8" r="1.6"/><circle cx="7.6" cy="-2.5" r="1.6"/><circle cx="4.7" cy="6.5" r="1.6"/><circle cx="-4.7" cy="6.5" r="1.6"/><circle cx="-7.6" cy="-2.5" r="1.6"/></g></g>
   </svg>`,
-  coach: `<svg viewBox="0 0 240 120" aria-hidden="true">
-    <rect x="8" y="20" width="218" height="72" rx="14" fill="#1D46D1"/>
-    <path d="M200 20h10a16 16 0 0 1 16 16v26h-26Z" fill="#9FB6FF"/>
-    <rect x="18" y="30" width="176" height="26" rx="6" fill="#9FB6FF"/>
-    <path d="M18 43h176" stroke="#1D46D1" stroke-width="3"/>
-    <path d="M60 30v26M102 30v26M144 30v26" stroke="#1D46D1" stroke-width="3"/>
-    <rect x="8" y="66" width="218" height="8" fill="#fff" opacity=".9"/>
-    <circle cx="52" cy="94" r="14" fill="#0C1638"/><circle cx="52" cy="94" r="5.5" fill="#FFE3A8"/>
-    <circle cx="176" cy="94" r="14" fill="#0C1638"/><circle cx="176" cy="94" r="5.5" fill="#FFE3A8"/>
-    <rect x="218" y="70" width="8" height="10" rx="2" fill="#fff"/>
+  coach: `<svg viewBox="0 0 440 150" aria-hidden="true">
+    <defs>
+      <linearGradient id="co-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef1f6"/><stop offset="1" stop-color="#d7dde7"/></linearGradient>
+      <linearGradient id="co-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#40576f"/><stop offset=".55" stop-color="#18222f"/><stop offset="1" stop-color="#2b3d52"/></linearGradient>
+      <linearGradient id="co-sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c27a12"/><stop offset="1" stop-color="#f0a531"/></linearGradient>
+      <radialGradient id="co-rim" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".55" stop-color="#aab3c2"/><stop offset="1" stop-color="#6b7486"/></radialGradient>
+      <radialGradient id="co-tyre" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#2a303b"/><stop offset="1" stop-color="#11151c"/></radialGradient>
+      <filter id="co-blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+      <clipPath id="co-clip"><path d="M26 116 Q14 116 14 104 L14 34 Q14 16 32 16 L396 16 Q418 16 422 38 L428 102 Q428 116 414 116 Z"/></clipPath>
+    </defs>
+    <ellipse cx="220" cy="137" rx="206" ry="6" fill="#0c1424" opacity=".28" filter="url(#co-blur)"/>
+    <g clip-path="url(#co-clip)">
+      <rect width="440" height="150" fill="url(#co-body)"/>
+      <path d="M0 98 C120 98 220 70 440 58 L440 76 C250 86 140 112 0 112 Z" fill="url(#co-sweep)"/>
+      <path d="M0 104 C130 104 230 84 440 72 L440 78 C240 90 140 110 0 110 Z" fill="#ffffff" opacity=".7"/>
+      <rect y="108" width="440" height="10" fill="#9aa4b5" opacity=".5"/>
+    </g>
+    <path d="M26 116 Q14 116 14 104 L14 34 Q14 16 32 16 L396 16 Q418 16 422 38 L428 102 Q428 116 414 116 Z" fill="none" stroke="#0f1a30" stroke-opacity=".18"/>
+    <rect x="24" y="26" width="288" height="40" rx="6" fill="url(#co-glass)"/>
+    <rect x="352" y="26" width="28" height="40" rx="5" fill="url(#co-glass)"/>
+    <g stroke="#e9edf3" stroke-width="3"><path d="M78 26v40M132 26v40M186 26v40M240 26v40M294 26v40"/></g>
+    <path d="M40 26 L62 26 L44 66 L24 66 Z M150 26 L168 26 L152 66 L136 66 Z M258 26 L276 26 L260 66 L244 66 Z" fill="#fff" opacity=".13"/>
+    <rect x="318" y="26" width="28" height="80" rx="4" fill="url(#co-glass)"/>
+    <path d="M332 30 V102" stroke="#e9edf3" stroke-width="2"/>
+    <path d="M386 24 L404 24 Q416 24 419 40 L423 78 L386 78 Z" fill="url(#co-glass)"/>
+    <path d="M392 24 L404 24 L394 78 L388 78 Z" fill="#fff" opacity=".15"/>
+    <path d="M420 30 Q440 30 437 52" fill="none" stroke="#1b2738" stroke-width="3" stroke-linecap="round"/>
+    <rect x="432" y="50" width="6" height="12" rx="2" fill="#1b2738"/>
+    <g fill="none" stroke="#0f1a30" stroke-opacity=".2" stroke-width="1.3"><rect x="178" y="82" width="58" height="26" rx="3"/><rect x="242" y="82" width="58" height="26" rx="3"/></g>
+    <path d="M412 88 L427 86 L428 96 L414 98 Z" fill="#fff8d6" stroke="#c9b25a" stroke-width=".8"/>
+    <rect x="14" y="78" width="5" height="20" rx="2" fill="#e0453c"/>
+    <path d="M60 117 A28 28 0 0 1 116 117 Z M112 117 A28 28 0 0 1 168 117 Z M345 117 A28 28 0 0 1 401 117 Z" fill="#141a26"/>
+    <g transform="translate(88 117)"><circle r="21" fill="url(#co-tyre)"/><circle r="12.5" fill="url(#co-rim)"/><circle r="4.5" fill="#3d4555"/></g>
+    <g transform="translate(140 117)"><circle r="21" fill="url(#co-tyre)"/><circle r="12.5" fill="url(#co-rim)"/><circle r="4.5" fill="#3d4555"/></g>
+    <g transform="translate(373 117)"><circle r="21" fill="url(#co-tyre)"/><circle r="12.5" fill="url(#co-rim)"/><circle r="4.5" fill="#3d4555"/></g>
   </svg>`,
 };
 

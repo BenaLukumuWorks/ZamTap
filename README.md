@@ -37,7 +37,7 @@ In the repository, go to **Settings → Pages**. Under **Build and deployment**,
 
 ```
 index.html            app shell
-css/app.css           styles (cobalt, night and amber; Archivo font)
+css/app.css           styles (light daylight theme with one blue accent; Archivo font)
 fonts/                Archivo variable font (SIL Open Font License)
 js/app.js             page routing
 js/ui.js              shared helpers, icons and illustrations

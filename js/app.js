@@ -61,14 +61,14 @@ function render() {
 const splash = $('#splash');
 if (splash) {
   const word = $('.sp-word', splash);
-  splash.style.setProperty('--ww', `${Math.ceil(word.scrollWidth)}px`);
+  splash.style.setProperty('--ww', `${Math.ceil(word.getBoundingClientRect().width)}px`);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const done = () => splash.remove();
   splash.addEventListener('click', () => {
     splash.classList.add('skip');
     setTimeout(done, 240);
   });
-  setTimeout(done, reduce ? 300 : 3900);
+  setTimeout(done, reduce ? 300 : 4050);
 }
 
 store.onChange(render);

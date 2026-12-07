@@ -456,50 +456,41 @@ main:has(.owner) { max-width: 760px; }
 .bl-bar { height: 8px; background: var(--sunk); border-radius: 999px; overflow: hidden; margin: 6px 0 4px; }
 .bl-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
 
-/* ---------- opening animation (about 3.8 s) ----------
-   1 the icon pops up in the centre
-   2 the name slides out of it to the right, pushing the icon left
-   3 the logo jumps
-   4 a deep blue wave sweeps across the screen
-   5 the logo jumps again, then the screen lifts away to the home page */
+/* ---------- opening animation (about 4 s) ----------
+   1 the icon pops up alone in the centre
+   2 the name slides slowly out of the icon to the right, pushing the icon left
+   3 deep blue fills the screen behind the logo
+   4 everything wipes away at once and the home page opens */
 #splash {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; cursor: pointer;
-  background: var(--bg); animation: sp-open .6s cubic-bezier(.7, 0, .3, 1) 3.25s forwards;
+  background: var(--bg); animation: sp-boof .38s cubic-bezier(.5, 0, .75, 0) 3.6s forwards;
 }
-#splash.skip { animation: sp-fade .22s ease forwards; }
-.sp-wave {
-  position: absolute; top: 0; bottom: 0; left: 0; width: 100%; background: #1e4296;
-  transform: translateX(calc(-100% - 90px)); animation: sp-sweep .75s cubic-bezier(.65, 0, .35, 1) 2.05s forwards;
+#splash.skip { animation: sp-boof .22s ease forwards; }
+.sp-burst {
+  position: absolute; left: calc(50% - var(--ww, 230px) / 2); top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  background: #1e4296; transform: scale(0); animation: sp-fill .6s cubic-bezier(.7, 0, .3, 1) 2.85s forwards;
 }
-.sp-edge { position: absolute; top: 0; right: -78px; width: 80px; height: 100%; fill: #1e4296; }
-.sp-logo { position: relative; z-index: 1; display: flex; align-items: center; animation: sp-jump .5s cubic-bezier(.3, 0, .3, 1) 1.55s, sp-jump .5s cubic-bezier(.3, 0, .3, 1) 2.75s; }
-.sp-icon { display: block; width: 96px; height: 96px; flex: none; animation: sp-pop .7s cubic-bezier(.34, 1.56, .64, 1) both; }
+.sp-logo { position: relative; z-index: 1; display: flex; align-items: center; }
+.sp-icon { position: relative; z-index: 2; display: block; width: 96px; height: 96px; flex: none; animation: sp-pop .75s cubic-bezier(.34, 1.56, .64, 1) both; }
 .sp-icon svg { width: 96px; height: 96px; filter: drop-shadow(0 14px 22px rgba(23, 32, 51, .28)); }
-.sp-icon .w1, .sp-icon .w2, .sp-icon .w3 { animation: sp-flash .6s ease-in-out 2 both; }
-.sp-icon .w1 { animation-delay: .35s; }
-.sp-icon .w2 { animation-delay: .47s; }
-.sp-icon .w3 { animation-delay: .59s; }
-.sp-wordwrap { display: block; overflow: hidden; width: 0; margin-left: 0; animation: sp-grow .8s cubic-bezier(.22, 1, .36, 1) .75s forwards; }
+.sp-icon .w1, .sp-icon .w2, .sp-icon .w3 { animation: sp-flash .6s ease-in-out 1 both; }
+.sp-icon .w1 { animation-delay: .3s; }
+.sp-icon .w2 { animation-delay: .42s; }
+.sp-icon .w3 { animation-delay: .54s; }
+/* The name sits behind the icon. Only the box around it widens: the word is pinned
+   to the box's right edge, so its letters walk out of the icon's edge (last letter
+   first) while the box pushes the icon slowly to the left. */
+.sp-wordwrap { position: relative; z-index: 1; display: flex; justify-content: flex-end; overflow: hidden; width: 0; animation: sp-grow 1.8s cubic-bezier(.45, 0, .2, 1) .95s forwards; }
 .sp-word {
-  display: block; white-space: nowrap; padding: 4px 2px; font-weight: 850; font-size: 44px; font-stretch: 118%; letter-spacing: -0.03em; line-height: 1;
-  color: var(--ink); transform: translateX(-60px); opacity: 0;
-  animation: sp-slide .8s cubic-bezier(.22, 1, .36, 1) .75s forwards, sp-white .3s ease 2.35s forwards;
+  flex: none; white-space: nowrap; padding: 4px 4px 4px 18px; font-weight: 850; font-size: 44px; font-stretch: 118%; letter-spacing: -0.03em; line-height: 1;
+  color: var(--ink); animation: sp-white .35s ease 2.95s forwards;
 }
 @keyframes sp-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
 @keyframes sp-flash { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
-@keyframes sp-grow { to { width: var(--ww, 200px); margin-left: 16px; } }
-@keyframes sp-slide { to { transform: none; opacity: 1; } }
-@keyframes sp-jump {
-  0% { transform: translateY(0) scale(1, 1); }
-  20% { transform: translateY(4px) scale(1.04, .94); }
-  55% { transform: translateY(-34px) scale(.98, 1.03); }
-  85% { transform: translateY(0) scale(1.03, .97); }
-  100% { transform: translateY(0) scale(1, 1); }
-}
-@keyframes sp-sweep { to { transform: translateX(0); } }
+@keyframes sp-grow { to { width: var(--ww, 230px); } }
+@keyframes sp-fill { to { transform: scale(30); } }
 @keyframes sp-white { to { color: #fff; } }
-@keyframes sp-open { to { transform: translateY(-100%); visibility: hidden; } }
-@keyframes sp-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes sp-boof { to { transform: scale(1.25); opacity: 0; visibility: hidden; } }
 
 /* ---------- bottom nav ---------- */
 .nav {

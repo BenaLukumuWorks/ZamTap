@@ -1,5 +1,5 @@
 // ZamTap service worker: the app works offline once opened.
-const VERSION = 'zamtap-v8';
+const VERSION = 'zamtap-v10';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'fonts/archivo-latin-wdth-normal.woff2',

@@ -56,16 +56,19 @@ function render() {
   if (bal) bal.textContent = `K${Number(s.card.balance).toLocaleString('en-ZM', { maximumFractionDigits: 2 })}`;
 }
 
-// Opening animation: remove it when it ends, or at once if tapped.
+// Opening animation: size the name so it slides out exactly, then remove the
+// splash when it ends, or at once if tapped.
 const splash = $('#splash');
 if (splash) {
+  const word = $('.sp-word', splash);
+  splash.style.setProperty('--ww', `${Math.ceil(word.scrollWidth)}px`);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const done = () => splash.remove();
   splash.addEventListener('click', () => {
     splash.classList.add('skip');
     setTimeout(done, 240);
   });
-  setTimeout(done, reduce ? 300 : 2200);
+  setTimeout(done, reduce ? 300 : 3900);
 }
 
 store.onChange(render);
